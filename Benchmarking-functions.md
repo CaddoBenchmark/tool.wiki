@@ -8,7 +8,7 @@ It is worth to mention that each function has access to `attributes` variable, m
 
 Sample file with all functions could be found in `sample-data` directory. This file can be used as template to implement own functionalities.
 
-## `preprocess` function
+## 🪠 `preprocess` function
 
 This function provide place to make all needed preprocessing on data. As and input function is provided with `X_RAW` and `Y_RAW`. They can be obtained from `attributes` variable via proper keys. Only output expected is to write some data into X and Y keys in `attributes` variable.
 
@@ -27,7 +27,7 @@ Available attributes: **X_RAW**, **Y_RAW**, **RUNS**
 Attributes to add as result of this function: **X**, **Y**
 
 
-## `init_model` function
+## ✏️ `init_model` function
 
 In this place user is asked to provide fully initialized model, which will be trained and tested later on.
 
@@ -45,7 +45,7 @@ Available attributes: **X_RAW**, **Y_RAW**, **RUNS**, **X**, **Y**
 Attributes to add as result of this function: **MODEL**
 
 
-## `train` function
+## ⚔️ `train` function
 
 Now user has to implement function that will make training on previously prepared data and model. As input to this function only subset of `X` and `Y` is provided. For each fold this subset will be different, but can be accessed via this same `attributes` variable.
 
@@ -62,7 +62,7 @@ Available attributes: **X**, **Y**, **MODEL**
 Attributes to add as result of this function: **NONE**
 
 
-## `test` function
+## 🧪 `test` function
 
 Implementation of this function is responsible for testing results of training made in previous step. This function is provided with `MODEL` and  subset of X in `attributes` variable - different than used in `train` function. User is responsible for providing `Y`s predicted by `MODEL`
 
@@ -79,7 +79,7 @@ Available attributes: **X**, **MODEL**
 Attributes to add as result of this function: **Y**
 
 
-# `evaluate` function
+# 📊 `evaluate` function
 
 Last function to implement by user it `evaluate` function. In this function user can write his / her own method of measuring quality of results provided by `MODEL`. User is provided with predicted `Y`s real Y `Y_TRUE`, `X` and `MODEL`
 
