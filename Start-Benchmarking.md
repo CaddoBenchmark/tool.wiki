@@ -1,4 +1,4 @@
-# Benchmarking routine
+# Start Benchmarking
 
 To provide best results it is good to stick to this simple benchmarking routine.
 
