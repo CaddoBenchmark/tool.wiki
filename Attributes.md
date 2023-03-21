@@ -22,3 +22,19 @@ To access attributes in any phase just use:
 ```python
 attributes[Attributes.X] = ....
 ```
+
+## Attributes meaning
+
+**RUNS** - number of folds that will be provided for train and test
+
+**X_RAW** - raw X data read from `.caddo` file
+
+**Y_RAW** - raw Y data read from `.caddo` file
+
+**X** - processed X data
+
+**Y** - processed Y data
+
+**MODEL** - model to train and test
+
+**Y_TRUE** - this is subset of Y provided exclusively to `test` function to compare it with Y predicted
