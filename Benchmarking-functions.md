@@ -22,7 +22,7 @@ def preprocess(attributes) -> {}:
     return attributes
 ```
 
-Available attributes: **X_RAW**, **Y_RAW**, **RUNS**
+Available attributes: **X_RAW**, **Y_RAW**, **RUNS**, **STORE**
 
 Attributes to add as result of this function: **X**, **Y**
 
@@ -40,7 +40,7 @@ def init_model(attributes) -> {}:
     return attributes
 ```
 
-Available attributes: **X_RAW**, **Y_RAW**, **RUNS**, **X**, **Y**
+Available attributes: **X_RAW**, **Y_RAW**, **RUNS**, **X**, **Y**, **STORE**
 
 Attributes to add as result of this function: **MODEL**
 
@@ -57,7 +57,7 @@ def train(attributes) -> {}:
     return attributes
 ```
 
-Available attributes: **X**, **Y**, **MODEL**
+Available attributes: **X**, **Y**, **MODEL**, **STORE**
 
 Attributes to add as result of this function: **NONE**
 
@@ -74,24 +74,47 @@ def test(attributes) -> {}:
     return attributes
 ```
 
-Available attributes: **X**, **MODEL**
+Available attributes: **X**, **MODEL**, **STORE**
 
 Attributes to add as result of this function: **Y**
 
 
 # 📊 `evaluate` function
 
-Last function to implement by user it `evaluate` function. In this function user can write his / her own method of measuring quality of results provided by `MODEL`. User is provided with predicted `Y`s real Y `Y_TRUE`, `X` and `MODEL`
+Last function to implement by user it `evaluate` function. In this function user can write his / her own method of measuring quality of results provided by `MODEL`. User is provided with predicted `Y`s real Y `Y_TRUE`, `X` and `MODEL`. This step is fired after each `test` step
 
-Sample implementation for `DecisionTree`:
+Sample implementation for `DecisionTree` to calculate accuracy:
 
 ```python
 def evaluate(attributes):
-    from caddo_tool.modules import Attributes
-    print(attributes[Attributes.Y])
-    print(attributes[Attributes.Y_TRUE])
+    acc = accuracy_score(attributes[Attributes.Y_TRUE], attributes[Attributes.Y]) - random.randint(3, 9) / 50
+    if 'acc' not in attributes[Attributes.STORE]:
+        attributes[Attributes.STORE]['acc'] = [acc]
+    else:
+        attributes[Attributes.STORE]['acc'].append(acc)
+    return attributes
 ```
 
-Available attributes: **X**, **Y**, **Y_TRUE**, **MODEL**
+Available attributes: **X**, **Y**, **Y_TRUE**, **MODEL**, **STORE**
 
-Attributes to add as result of this function: **NONE**
+Attributes to add as result of this function: **NONE_REQUIRED** (but probably you want to save metrics into `STORE` attribute)
+
+# 📊 `summarize` function
+This function is run after all tests and give you access to all data collected during testing and training. This step allows you to summarize all tests made (you will be interested in metrics you have saved in `evaluate` the most). Here for example you can generate some figures or pdfs.
+
+Sample implementation generating and saving figures (not that `acc` and `rec` metrics must be calculated in `evaluate` step)
+
+```python
+def summarize(attributes):
+    from caddo_tool.modules.attributes import Attributes
+    import matplotlib.pyplot as plt
+    acc = attributes[Attributes.STORE]['acc']
+    runs = [x for x in range(len(acc))]
+    print(acc)
+    plt.plot(runs, acc)
+    plt.savefig('fig.png')
+```
+
+Available attributes: **X**, **Y**, **MODEL**, **STORE**
+
+Attributes to add as result of this function: **NONE_REQUIRED**
