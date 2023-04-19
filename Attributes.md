@@ -8,11 +8,12 @@ During each phase of benchmarking there is different subset of available *Attrib
 
 | Phase | Attributes available |
 |------|---------------------|
-| Preprocessing | RUNS, X_RAW, Y_RAW, X, Y |
-| Init Model | RUNS, X_RAW, Y_RAW, X, Y, MODEL |
-| Train | X (selected), Y (selected), MODEL |
-| Test | X (selected), Y, MODEL |
-| Evaluate | X (selected), Y, Y_TRUE, MODEL |
+| Preprocessing | RUNS, X_RAW, Y_RAW, X, Y, STORE |
+| Init Model | RUNS, X_RAW, Y_RAW, X, Y, MODEL, STORE |
+| Train | X (selected), Y (selected), MODEL, STORE |
+| Test | X (selected), Y (selected), MODEL, STORE |
+| Evaluate | X (selected), Y (selected), Y_TRUE, MODEL, STORE |
+| Summarize | X (all), Y (all), MODEL, STORE | 
 
 ## Attributes usage
 
@@ -38,3 +39,5 @@ attributes[Attributes.X] = ....
 **MODEL** - model to train and test
 
 **Y_TRUE** - this is subset of Y provided exclusively to `test` function to compare it with Y predicted
+
+**STORE** - this is python `map()` object, you can put there whatever you want and it will be passed through each step intact
